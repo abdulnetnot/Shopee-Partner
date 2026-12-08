@@ -1,0 +1,11 @@
+# Rahasia dan data toko: JANGAN pernah di-commit.
+.env
+data/
+*.log
+
+# Gambar QRIS toko Anda.
+*.jpg
+*.jpeg
+*.png
+
+node_modules/

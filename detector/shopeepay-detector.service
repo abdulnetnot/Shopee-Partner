@@ -1,0 +1,27 @@
+[Unit]
+Description=ShopeePay Merchant Payment Detector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/shopeepay-detector
+EnvironmentFile=/opt/shopeepay-detector/.env
+ExecStart=/usr/bin/env node /opt/shopeepay-detector/server.js
+Restart=always
+RestartSec=5
+
+# Hanya mendengarkan 127.0.0.1 (lihat server.js). Proses ini tidak butuh
+# apa pun di luar folder datanya sendiri.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/shopeepay-detector/data
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target
